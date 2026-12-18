@@ -3,10 +3,10 @@ import torch
 import torch.nn as nn
 from pathlib import Path
 from transformers import AutoTokenizer, AutoModel
-
+from huggingface_hub import snapshot_download
 st.set_page_config(page_title="Genomic AI Assistant",page_icon="🧬",layout="wide")
 BASE_MODEL="zhihan1996/DNABERT-2-117M"
-MODEL_DIR=Path("model/final")
+MODEL_DIR = Path(snapshot_download(repo_id="preranannikhi/genomic-ai-model"))
 DEVICE=torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 class GenomicClassifier(nn.Module):
